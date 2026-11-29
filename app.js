@@ -2,6 +2,7 @@ const librarySeed = [];
 
 let lessons = librarySeed.map(normalizeLesson);
 let knownVolumes = [];
+let zoomRecordings = [];
 let activeFilter = "All";
 let activeView = "Home";
 let activeVolume = null;
@@ -91,6 +92,51 @@ function renderVolumeTabs() {
   $("#volumeTabs").innerHTML = `${tabs}<button class="volume-tab is-all${activeVolume === "all" ? " is-active" : ""}" data-volume="all" type="button" role="tab" aria-selected="${activeVolume === "all"}"><span class="volume-tab-label">All volumes</span><span class="volume-tab-count">${lessons.length} videos</span></button>`;
   const current = activeVolumeGroup();
   $("#volumeSummary").textContent = activeVolume === "all" ? `${lessons.length} videos across ${volumes.length} volumes` : `${current.lessons.length} videos · newest volume first`;
+}
+
+function renderZoomRecordings() {
+  const section = $("#zoomResources");
+  const list = $("#zoomRecordingList");
+  list.replaceChildren();
+
+  zoomRecordings.forEach((recording, index) => {
+    if (!recording.url || !recording.passcode) return;
+
+    const item = document.createElement("article");
+    item.className = "zoom-recording";
+
+    const details = document.createElement("div");
+    details.className = "zoom-recording-details";
+
+    const title = document.createElement("h3");
+    title.textContent = recording.title || `Recording ${index + 1}`;
+
+    const passcode = document.createElement("p");
+    passcode.className = "zoom-passcode";
+    const passcodeLabel = document.createElement("span");
+    passcodeLabel.textContent = "Passcode";
+    const passcodeValue = document.createElement("code");
+    passcodeValue.textContent = recording.passcode;
+    passcode.append(passcodeLabel, passcodeValue);
+
+    const link = document.createElement("a");
+    link.className = "zoom-recording-link";
+    link.href = recording.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Open recording";
+    const icon = document.createElement("i");
+    icon.dataset.lucide = "external-link";
+    icon.setAttribute("aria-hidden", "true");
+    link.prepend(icon);
+
+    details.append(title, passcode);
+    item.append(details, link);
+    list.append(item);
+  });
+
+  section.hidden = list.childElementCount === 0;
+  renderIcons();
 }
 
 function filteredLessons() {
@@ -286,9 +332,10 @@ function bindEvents() {
 
 async function loadCatalog() {
   try {
-    const [lessonResponse, volumeResponse] = await Promise.all([
+    const [lessonResponse, volumeResponse, zoomResponse] = await Promise.all([
       fetch("./Video%20resource/videos.json", { cache: "no-store" }),
-      fetch("./Video%20resource/volumes.json", { cache: "no-store" })
+      fetch("./Video%20resource/volumes.json", { cache: "no-store" }),
+      fetch("./Video%20resource/zoom.json", { cache: "no-store" })
     ]);
     if (!lessonResponse.ok) throw new Error("Manifest unavailable");
     const remoteLessons = await lessonResponse.json();
@@ -301,9 +348,14 @@ async function loadCatalog() {
         number: Number(volume.number) || 0
       }));
     }
+    if (zoomResponse.ok) {
+      const remoteRecordings = await zoomResponse.json();
+      if (Array.isArray(remoteRecordings)) zoomRecordings = remoteRecordings;
+    }
   } catch (error) {
     // The empty catalog keeps the page usable when opened directly from disk.
   }
+  renderZoomRecordings();
   if (!featuredId) {
     featuredId = activeVolume === "all" ? filteredLessons()[0]?.id || lessons[0]?.id || null : activeVolumeGroup()?.lessons[0]?.id || lessons[0]?.id || null;
   }

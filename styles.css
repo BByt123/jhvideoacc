@@ -90,6 +90,20 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(229, 199, 10
 .volume-tab.is-active .volume-tab-count { color: var(--yellow); }
 .volume-tab.is-all { min-width: 92px; background: transparent; }
 .volume-tab.is-all.is-active { color: var(--ink); border-color: var(--ink); background: transparent; }
+.zoom-section { margin: -12px 0 32px; padding: 16px 0 18px; border-bottom: 1px solid var(--paper-line); }
+.zoom-section[hidden] { display: none; }
+.zoom-section-heading { margin-bottom: 8px; }
+.zoom-section-heading .section-kicker { margin-bottom: 5px; }
+.zoom-section-heading h2 { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 500; line-height: 1.1; }
+.zoom-recording-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); column-gap: 28px; }
+.zoom-recording { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 0; padding: 12px 0; border-top: 1px solid var(--paper-line); }
+.zoom-recording-details { min-width: 0; }
+.zoom-recording h3 { margin: 0 0 5px; font-size: 13px; font-weight: 650; }
+.zoom-passcode { display: flex; align-items: baseline; gap: 8px; margin: 0; color: var(--ink-soft); font-size: 11px; }
+.zoom-passcode code { color: var(--ink); font-family: "Courier New", Courier, monospace; font-size: 12px; }
+.zoom-recording-link { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; color: var(--coral-dark); font-size: 12px; font-weight: 650; text-decoration: none; }
+.zoom-recording-link:hover { text-decoration: underline; }
+.zoom-recording-link svg { width: 14px; height: 14px; }
 .section-heading { justify-content: space-between; gap: 16px; margin-bottom: 16px; }
 .section-heading h2 { margin: 0; font-family: var(--serif); font-size: 27px; font-weight: 500; letter-spacing: -.035em; line-height: 1.1; }
 .section-kicker { margin-bottom: 7px; color: var(--coral-dark); }
@@ -190,6 +204,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(229, 199, 10
   .quiet-action { margin-left: 4px; }
   .volume-switcher { align-items: flex-start; flex-direction: column; gap: 13px; margin-bottom: 28px; }
   .volume-tabs { justify-content: flex-start; width: 100%; max-width: none; }
+  .zoom-section { margin-top: -8px; margin-bottom: 28px; }
+  .zoom-recording-list { grid-template-columns: minmax(0, 1fr); }
   .section-heading { align-items: flex-end; }
   .section-heading h2 { font-size: 25px; }
   .lesson-count { white-space: nowrap; font-size: 10px; }
