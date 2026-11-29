@@ -125,6 +125,16 @@ function renderZoomRecordings() {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = "Open recording";
+    link.addEventListener("click", () => {
+      if (!navigator.clipboard?.writeText) {
+        showToast("Passcode is shown beside the link.");
+        return;
+      }
+
+      navigator.clipboard.writeText(recording.passcode)
+        .then(() => showToast("Passcode copied."))
+        .catch(() => showToast("Could not copy. Passcode is shown beside the link."));
+    });
     const icon = document.createElement("i");
     icon.dataset.lucide = "external-link";
     icon.setAttribute("aria-hidden", "true");
